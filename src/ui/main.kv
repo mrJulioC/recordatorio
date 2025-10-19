@@ -1,0 +1,91 @@
+#:kivy 2.3.0
+
+<LoginScreen@Screen>:
+    name: "login"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16); spacing: dp(12)
+        Label: text: "Recordatorio — Iniciar sesión"
+        TextInput:
+            id: ti_user
+            hint_text: "Usuario"
+            multiline: False
+        TextInput:
+            id: ti_pass
+            hint_text: "Contraseña"
+            multiline: False
+            password: True
+        Button:
+            text: "Entrar"
+            on_release: app.do_login(ti_user.text, ti_pass.text)
+        Label:
+            id: lbl_login
+            text: app.login_message
+
+<MainScreen@Screen>:
+    name: "main"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(8); spacing: dp(8)
+
+        BoxLayout:
+            size_hint_y: None; height: dp(44)
+            TextInput:
+                id: ti_search
+                hint_text: "Buscar por teléfono"
+                multiline: False
+            Button:
+                text: "Buscar"
+                on_release: app.search_phone(ti_search.text)
+
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: form_grid
+                cols: 2
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_height: dp(48)
+                row_force_default: False
+                spacing: dp(6)
+
+                Label: text: "Teléfono:"
+                TextInput: id: ti_phone; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Nombre:"
+                TextInput: id: ti_name; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Dirección:"
+                TextInput: id: ti_addr; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Ubicación:"
+                TextInput: id: ti_loc; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Equipo:"
+                TextInput: id: ti_equ; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Fecha ejecución (YYYY-MM-DD HH:MM):"
+                TextInput: id: ti_exec; multiline: False; disabled: not app.can_edit
+
+                Label: text: "Tiene imágenes:"
+                Label:
+                    id: lbl_img
+                    text: "Sí" if app.current_has_images else "No"
+
+        BoxLayout:
+            size_hint_y: None; height: dp(48); spacing: dp(6)
+            Button:
+                text: "Tomar foto"
+                disabled: not app.can_edit
+                on_release: app.take_photo()
+            Button:
+                text: "Subir archivo"
+                disabled: not app.can_edit
+                on_release: app.upload_file()
+            Button:
+                text: "Descargar"
+                on_release: app.download_selected()
+            Button:
+                text: "Guardar"
+                disabled: not app.can_edit
+                on_release: app.save_client()
